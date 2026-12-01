@@ -1,0 +1,132 @@
+
+/* ========================================
+   KamikazeLab - Main Styles
+   Здесь будет находиться оформление основной структуры: фон, боковая панель, рабочая область и карточки PID.
+   ========================================
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 900px;
+    min-height: 600px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text-primary);
+
+    background: var(--bg-primary);
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+/* Мягкие световые слои и перспективная сетка создают глубину без WebGL. */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+body::before {
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(188, 130, 255, .34), transparent 30%),
+        radial-gradient(ellipse at 82% 17%, rgba(67, 207, 238, .34), transparent 32%),
+        radial-gradient(ellipse at 56% 82%, rgba(100, 133, 255, .25), transparent 34%),
+        radial-gradient(ellipse at 94% 76%, rgba(255, 147, 215, .22), transparent 29%),
+        linear-gradient(135deg, #f6f7ff 0%, #e9f2ff 48%, #eff7ff 100%);
+    background-size: 140% 140%;
+    animation: ambient-drift 34s ease-in-out infinite alternate;
+}
+
+body::after {
+    z-index: -1;
+    top: 43%;
+    inset-inline: -20%;
+    height: 85%;
+    background-image:
+        radial-gradient(circle at 16% 26%, rgba(255,255,255,.96) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 79% 34%, rgba(255,255,255,.92) 0 2px, transparent 3.5px),
+        radial-gradient(circle at 63% 78%, rgba(255,255,255,.9) 0 1.5px, transparent 3px),
+        linear-gradient(rgba(115, 128, 180, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(115, 128, 180, .055) 1px, transparent 1px);
+    background-size: 360px 260px, 430px 330px, 520px 360px, 54px 54px, 54px 54px;
+    transform: perspective(520px) rotateX(58deg) scale(1.45);
+    transform-origin: center top;
+    mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 75%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 75%, transparent);
+    animation: grid-drift 36s linear infinite;
+}
+
+@keyframes ambient-drift {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 70%; }
+}
+
+@keyframes grid-drift {
+    to { background-position: 0 96px, 0 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before, body::after { animation: none; }
+}
+
+/* Панельная среда: разделы расположены сверху, остальная площадь отдана работе. */
+.workspace-header, .workspace-nav { display: none; }
+.sidebar-environment-switch { display:none; }
+body[data-environment="dashboard"] .app { display: flex; flex-direction: column; padding: 22px 34px 30px; gap: 18px; }
+body[data-environment="dashboard"] .sidebar { display: none; }
+body[data-environment="dashboard"] .workspace-header { display: flex; align-items: center; gap: 24px; }
+body[data-environment="dashboard"] .workspace-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+body[data-environment="dashboard"] .main-content { padding: 20px 10px 0; }
+.workspace-header { min-height: 48px; }
+.workspace-brand { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 750; white-space: nowrap; }
+.workspace-brand .brand-icon { width: 40px; height: 40px; margin: 0; }
+.environment-switch { display: flex; gap: 4px; padding: 4px; margin-left: auto; border: 1px solid var(--glass-border); border-radius: 13px; background: var(--color-environment-switch); backdrop-filter: blur(14px); }
+.environment-option { padding: 8px 14px; border: 0; border-radius: 9px; color: var(--text-secondary); background: transparent; cursor: pointer; transition: .2s ease; }
+.environment-option.active { background: var(--color-environment-switch-active); color: var(--text-primary); box-shadow: 0 2px 9px rgba(50,65,110,.12); }
+.header-connection { display:flex; align-items:center; gap:9px; color:var(--text-secondary); font-size:12px; white-space:nowrap; }
+.header-connection .status-dot { background:var(--color-status-disconnected); }
+.workspace-card { position:relative; display:flex; align-items:center; gap:15px; min-height:92px; padding:17px 20px; overflow:hidden; text-align:left; color:var(--text-primary); border:1px solid var(--color-workspace-card-border); border-radius:20px; background:linear-gradient(145deg,var(--color-workspace-card-start),var(--color-workspace-card-end)); box-shadow:0 10px 25px var(--color-workspace-card-shadow), inset 0 1px 0 white; backdrop-filter:blur(var(--blur-card)); cursor:pointer; transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.workspace-card::before { content:""; position:absolute; inset:0; opacity:.34; background:linear-gradient(130deg,var(--card-tint),transparent 62%); pointer-events:none; }
+.workspace-card:nth-child(1) { --card-tint:rgba(50,160,230,.30); --card-accent:var(--color-workspace-controller); }
+.workspace-card:nth-child(2) { --card-tint:rgba(43,190,145,.26); --card-accent:var(--color-workspace-telemetry); }
+.workspace-card:nth-child(3) { --card-tint:rgba(132,105,227,.26); --card-accent:var(--color-workspace-simulator); }
+.workspace-card:nth-child(4) { --card-tint:rgba(230,161,75,.22); --card-accent:var(--color-workspace-blackbox); }
+.workspace-card:hover { transform:translateY(-3px); box-shadow:0 16px 30px rgba(62,78,123,.15); }
+.workspace-card.active { border-color:color-mix(in srgb,var(--card-accent) 48%,white); box-shadow:0 10px 28px color-mix(in srgb,var(--card-accent) 17%,transparent),inset 0 1px 0 white; }
+.workspace-card > * { position:relative; }
+.workspace-card .ui-icon { width:30px; height:30px; color:var(--card-accent); }
+.workspace-card span { display:flex; flex-direction:column; gap:4px; }
+.workspace-card strong { font-size:14px; }
+.workspace-card small { color:var(--text-secondary); font-size:11px; }
+.workspace-card .sparkle { position:absolute; right:17px; top:12px; color:var(--card-accent); opacity:.55; font-style:normal; font-size:15px; }
+.workspace-placeholder { flex:1; min-height:300px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; border:1px solid var(--glass-border); border-radius:24px; background:rgba(255,255,255,.46); backdrop-filter:blur(18px); }
+.workspace-placeholder.hidden { display:none; }
+.placeholder-mark { display:grid; place-items:center; width:64px; height:64px; margin-bottom:18px; border-radius:20px; color:var(--accent-purple); background:rgba(255,255,255,.78); box-shadow:0 10px 30px rgba(70,80,130,.13); font-size:28px; }
+.workspace-placeholder h2 { margin-bottom:8px; }
+.workspace-placeholder p { color:var(--text-secondary); }
+body[data-environment="engineering"] .app { flex-direction:row; }
+body[data-environment="engineering"] .workspace-header { display:block; position:fixed; z-index:20; top:8px; right:14px; min-height:0; }
+body[data-environment="engineering"] .workspace-brand, body[data-environment="engineering"] .header-connection, body[data-environment="engineering"] .workspace-nav { display:none; }
+body[data-environment="engineering"] .workspace-header { display:none; }
+body[data-environment="engineering"] .sidebar-environment-switch { display:flex; width:100%; margin: -48px 0 40px; }
+body[data-environment="engineering"] .sidebar-environment-switch .environment-option { min-width:0; flex:1; padding-inline:7px; font-size:11px; }
+body[data-environment="engineering"] .sidebar .brand { margin-bottom:64px; }
+body[data-environment="engineering"] .sidebar { display:flex; }
+body[data-environment="engineering"] .main-content { padding:42px 45px; }
+
+@media (max-width: 1000px) {
+    body[data-environment="dashboard"] .app { padding-inline:20px; }
+    body[data-environment="dashboard"] .workspace-nav { gap:9px; }
+    .workspace-card { padding:14px 12px; gap:9px; }
+    .workspace-card .ui-icon { width:25px; height:25px; }
+    .header-connection { display:none; }
+    body[data-environment="dashboard"] .workspace-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+

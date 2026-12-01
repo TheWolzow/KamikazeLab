@@ -1,0 +1,126 @@
+
+<svg xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Логотип квадрокоптера -->
+    <symbol id="icon-drone" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.7" stroke-linecap="round">
+
+            <circle cx="5" cy="5" r="3"/>
+            <circle cx="19" cy="5" r="3"/>
+            <circle cx="5" cy="19" r="3"/>
+            <circle cx="19" cy="19" r="3"/>
+
+            <path d="M7.2 7.2 L10.4 10.4"/>
+            <path d="M16.8 7.2 L13.6 10.4"/>
+            <path d="M7.2 16.8 L10.4 13.6"/>
+            <path d="M16.8 16.8 L13.6 13.6"/>
+
+            <rect x="10" y="10" width="4" height="4" rx="1"/>
+        </g>
+    </symbol>
+
+    <!-- Настройка параметров -->
+    <symbol id="icon-sliders" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round">
+
+            <path d="M3 6 H21"/>
+            <path d="M3 12 H21"/>
+            <path d="M3 18 H21"/>
+
+            <circle cx="8" cy="6" r="2.2" fill="#11152B"/>
+            <circle cx="16" cy="12" r="2.2" fill="#11152B"/>
+            <circle cx="10" cy="18" r="2.2" fill="#11152B"/>
+        </g>
+    </symbol>
+
+    <!-- Крен -->
+    <symbol id="icon-roll" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round"
+           stroke-linejoin="round">
+            <path d="M12 6v12M5 10l7 2 7-2M8 17h8"/>
+            <path d="M5 7a8 8 0 0 0 0 10M19 17a8 8 0 0 0 0-10"/>
+            <path d="m3.5 9 1.5-2 2 1M20.5 15 19 17l-2-1"/>
+        </g>
+    </symbol>
+
+    <!-- Тангаж -->
+    <symbol id="icon-pitch" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <path d="M3 18h18"/>
+            <path d="M4 15h5l3-8 2 8h6"/>
+            <path d="M6 10a7 7 0 0 1 10-4"/>
+            <path d="m13 4 3 2-3 2"/>
+        </g>
+    </symbol>
+
+    <!-- Рыскание -->
+    <symbol id="icon-yaw" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <path d="M18.5 8A7 7 0 0 0 6 6"/>
+            <path d="M6 3v3h3"/>
+            <path d="M5.5 16A7 7 0 0 0 18 18"/>
+            <path d="M18 21v-3h-3"/>
+            <circle cx="12" cy="12" r="1.7"/>
+        </g>
+    </symbol>
+
+    <!-- Контроллер -->
+    <symbol id="icon-chip" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.7" stroke-linecap="round">
+
+            <rect x="6" y="6" width="12" height="12" rx="2"/>
+
+            <path d="M9 2 V6 M15 2 V6"/>
+            <path d="M9 18 V22 M15 18 V22"/>
+
+            <path d="M2 9 H6 M2 15 H6"/>
+            <path d="M18 9 H22 M18 15 H22"/>
+
+            <rect x="9" y="9" width="6" height="6" rx="1"/>
+        </g>
+    </symbol>
+
+    <!-- Сохранение -->
+    <symbol id="icon-save" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <path d="M5 3 H18 L21 6 V21 H3 V3 Z"/>
+            <path d="M7 3 V9 H17 V3"/>
+            <rect x="7" y="14" width="10" height="7"/>
+        </g>
+    </symbol>
+
+    <!-- Сброс -->
+    <symbol id="icon-reset" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <path d="M3 11 A9 9 0 0 1 19 5"/>
+            <path d="M19 2 V5 H16"/>
+
+            <path d="M21 13 A9 9 0 0 1 5 19"/>
+            <path d="M5 22 V19 H8"/>
+        </g>
+    </symbol>
+
+    <symbol id="icon-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/><path d="M17 6h3v3"/></g></symbol>
+    <symbol id="icon-simulator" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"/><circle cx="12" cy="8" r="1.2"/></g></symbol>
+    <symbol id="icon-blackbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/><circle cx="16.5" cy="16.5" r="2.5"/></g></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></g></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2-2A5 5 0 0 0 12 3.93l-1.15 1.14"/><path d="M14 11a5 5 0 0 0-7.07 0l-2 2A5 5 0 0 0 12 20.07l1.15-1.14"/></g></symbol>
+    <symbol id="icon-plugged-in" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5M16 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4M9 21h6"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="icon-unplugged" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v4M11 3v4"/><path d="M5 7h8v2a4 4 0 0 1-4 4H9"/><path d="M9 13v2"/><path d="m12.5 14.5 2-2"/><path d="M17 14v5M21 14v5"/><path d="M15.5 19h7"/></g></symbol>
+</svg>

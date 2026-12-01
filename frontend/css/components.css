@@ -1,0 +1,307 @@
+/* Базовая SVG-иконка */
+.ui-icon {
+    width: 24px;
+    height: 24px;
+
+    display: block;
+
+    fill: none;
+    stroke: currentColor;
+
+    flex-shrink: 0;
+}
+
+/* Логотип */
+.logo-svg {
+    width: 30px;
+    height: 30px;
+
+    color: var(--accent-cyan);
+}
+
+/* Навигация */
+.nav-svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* Оси PID */
+.axis-icon {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-cyan);
+}
+
+.axis-icon .ui-icon {
+    width: 32px;
+    height: 32px;
+}
+
+/* ESP32 */
+.connection-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--accent-cyan);
+}
+
+/* Cohesive light-lab palette with cool graphite glass for PID tuning. */
+body[data-environment="dashboard"] .workspace-header {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding:var(--top-bar-padding);
+    border:1px solid var(--color-top-bar-border);
+    border-radius:var(--top-bar-radius);
+    background:linear-gradient(115deg,var(--color-top-bar-start),var(--color-top-bar-end));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 12px 28px var(--color-top-bar-shadow);
+    backdrop-filter:blur(var(--top-bar-blur)) saturate(135%);
+    -webkit-backdrop-filter:blur(var(--top-bar-blur)) saturate(135%);
+}
+body[data-environment="dashboard"] .workspace-header::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    background:url("../assets/Top%20panel%20stars.png") no-repeat right var(--top-bar-stars-right) top var(--top-bar-stars-top) / var(--top-bar-stars-size) auto;
+    filter:invert(1);
+    mix-blend-mode:screen;
+    opacity:var(--top-bar-stars-opacity);
+    pointer-events:none;
+}
+body[data-environment="dashboard"] .workspace-header > * { position:relative; z-index:1; }
+body[data-environment="dashboard"] .workspace-header::after {
+    content:"";
+    position:absolute;
+    z-index:0;
+    inset:1px;
+    border-radius:inherit;
+    background:linear-gradient(112deg,rgba(255,255,255,.07),transparent 38%,transparent 72%,var(--color-top-bar-star-glow));
+    pointer-events:none;
+}
+body[data-environment="dashboard"] .workspace-brand { color:var(--color-top-bar-text); }
+body[data-environment="dashboard"] .workspace-brand .logo-svg { color:#8FE3EA; }
+body[data-environment="dashboard"] .header-connection {
+    color:var(--color-top-bar-secondary-text);
+    gap:9px;
+    padding:7px 11px;
+    border:1px solid var(--color-connection-status-border);
+    border-radius:13px;
+    background:var(--color-connection-status-surface);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 12px rgba(9,16,27,.10);
+}
+body[data-environment="dashboard"] .header-connection .connection-state-icon {
+    width:28px;
+    height:28px;
+    padding:4px;
+    border-radius:8px;
+    background:var(--color-connection-chip);
+}
+body[data-environment="dashboard"] .header-connection .status-dot {
+    width:8px;
+    height:8px;
+    border:2px solid rgba(255,255,255,.32);
+    box-shadow:0 0 0 3px var(--color-connection-disconnected-ring),0 0 12px var(--color-status-disconnected-glow);
+}
+body[data-environment="dashboard"] .environment-switch {
+    gap:3px;
+    padding:4px;
+    border:1px solid var(--color-environment-switch-border);
+    border-radius:13px;
+    background:var(--color-environment-switch-track);
+    box-shadow:inset 0 1px 4px rgba(8,15,25,.24),0 3px 10px rgba(9,16,27,.10);
+}
+body[data-environment="dashboard"] .environment-option { min-width:112px; color:rgba(232,241,251,.78); border-radius:9px; }
+body[data-environment="dashboard"] .environment-option:hover { color:#fff; background:rgba(255,255,255,.10); }
+body[data-environment="dashboard"] .environment-option.active {
+    color:#17324A;
+    background:linear-gradient(120deg,var(--color-environment-switch-selected-start),var(--color-environment-switch-selected-end));
+    border-color:rgba(255,255,255,.52);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 10px rgba(7,17,30,.20),0 0 14px rgba(103,201,218,.16);
+}
+body[data-environment="dashboard"] .environment-option.active::after { display:none; }
+
+body[data-environment="dashboard"] .workspace-card:nth-child(1) { --card-tint:var(--workspace-card-tint-controller); --card-accent:var(--color-workspace-controller); }
+body[data-environment="dashboard"] .workspace-card:nth-child(2) { --card-tint:var(--workspace-card-tint-telemetry); --card-accent:var(--color-workspace-telemetry); }
+body[data-environment="dashboard"] .workspace-card:nth-child(3) { --card-tint:var(--workspace-card-tint-simulator); --card-accent:var(--color-workspace-simulator); }
+body[data-environment="dashboard"] .workspace-card:nth-child(4) { --card-tint:var(--workspace-card-tint-blackbox); --card-accent:var(--color-workspace-blackbox); }
+body[data-environment="dashboard"] .workspace-card {
+    min-height:var(--workspace-card-min-height);
+    padding:var(--workspace-card-padding);
+    gap:var(--workspace-card-gap);
+    border:var(--workspace-card-border-width) solid var(--workspace-card-border-color);
+    border-radius:var(--workspace-card-radius);
+    background:linear-gradient(145deg,var(--workspace-card-bg-start),color-mix(in srgb,var(--card-accent) var(--workspace-card-bg-end-mix),rgba(255,255,255,.78)));
+    box-shadow:var(--workspace-card-shadow);
+}
+body[data-environment="dashboard"] .workspace-card::after {
+    inset:var(--workspace-card-inner-inset);
+    border-width:var(--workspace-card-inner-border-width);
+    border-color:var(--workspace-card-inner-border);
+    border-radius:calc(var(--workspace-card-radius) - 5px);
+}
+body[data-environment="dashboard"] .workspace-card-title {
+    width:var(--workspace-card-title-width);
+    min-height:var(--workspace-card-title-height);
+    padding:var(--workspace-card-title-padding);
+    gap:var(--workspace-card-title-gap);
+    border:var(--workspace-card-title-border-width) solid var(--workspace-card-title-border);
+    border-radius:var(--workspace-card-title-radius);
+    color:var(--workspace-card-title-color);
+    background:var(--workspace-card-title-bg);
+    box-shadow:var(--workspace-card-title-shadow);
+}
+body[data-environment="dashboard"] .workspace-card::before { background:var(--workspace-card-sheen); }
+body[data-environment="dashboard"] .workspace-card-title .ui-icon { width:var(--workspace-card-title-icon-size); height:var(--workspace-card-title-icon-size); color:var(--workspace-card-title-color); }
+body[data-environment="dashboard"] .workspace-card-title strong { color:var(--workspace-card-title-color); font-size:var(--workspace-card-title-font-size); }
+body[data-environment="dashboard"] .workspace-card-title .card-sparkle { color:var(--workspace-card-sparkle-color); text-shadow:0 0 10px var(--workspace-card-sparkle-glow); }
+body[data-environment="dashboard"] .workspace-card-description { color:var(--workspace-card-description-color); font-size:var(--workspace-card-description-size); }
+body[data-environment="dashboard"] .workspace-card-divider::before,
+body[data-environment="dashboard"] .workspace-card-divider::after { height:var(--workspace-card-divider-height); background:var(--workspace-card-divider-color); box-shadow:0 0 7px var(--workspace-card-divider-glow); opacity:.72; }
+body[data-environment="dashboard"] .workspace-card-divider { width:var(--workspace-card-divider-width); color:var(--workspace-card-divider-color); }
+body[data-environment="dashboard"] .workspace-card-divider i { font-size:var(--workspace-card-divider-symbol-size); text-shadow:0 0 9px var(--workspace-card-divider-glow); }
+body[data-environment="dashboard"] .workspace-card > .workspace-lock {
+    top:var(--workspace-card-lock-inset-top);
+    right:var(--workspace-card-lock-inset-right);
+    width:var(--workspace-card-lock-size);
+    height:var(--workspace-card-lock-size);
+    border-width:1px;
+    color:var(--workspace-card-lock-color);
+    background:var(--workspace-card-lock-bg);
+    border-color:var(--workspace-card-lock-border);
+}
+
+/* Lift the selected workspace tile and gently recede the other choices. */
+body[data-environment="dashboard"] .workspace-card {
+    transform:perspective(900px) translateY(var(--workspace-card-rest-y)) scale(var(--workspace-card-rest-scale));
+    filter:saturate(var(--workspace-card-inactive-saturation)) brightness(var(--workspace-card-inactive-brightness));
+    transition:transform var(--workspace-card-transition) cubic-bezier(.2,.8,.2,1),filter var(--workspace-card-transition) ease,opacity var(--workspace-card-transition) ease,box-shadow var(--workspace-card-transition) ease,border-color var(--workspace-card-transition) ease;
+}
+body[data-environment="dashboard"] .workspace-card.active {
+    z-index:2;
+    transform:perspective(900px) translateY(var(--workspace-card-selected-y)) scale(var(--workspace-card-selected-scale));
+    filter:saturate(var(--workspace-card-selected-saturation)) brightness(var(--workspace-card-selected-brightness));
+    border-color:var(--workspace-card-selected-border);
+    box-shadow:var(--workspace-card-selected-shadow);
+}
+body[data-environment="dashboard"] .workspace-card.active .workspace-card-title {
+    box-shadow:var(--workspace-card-title-selected-shadow);
+}
+body[data-environment="dashboard"] .workspace-card:not(.active):hover {
+    transform:perspective(900px) translateY(var(--workspace-card-hover-y)) scale(var(--workspace-card-hover-scale));
+    filter:saturate(var(--workspace-card-hover-saturation)) brightness(var(--workspace-card-hover-brightness));
+    border-color:var(--workspace-card-hover-border);
+    box-shadow:var(--workspace-card-hover-shadow);
+}
+body[data-environment="dashboard"] .workspace-card.active:hover {
+    transform:perspective(900px) translateY(var(--workspace-card-selected-hover-y)) scale(var(--workspace-card-selected-hover-scale));
+}
+body[data-environment="dashboard"] .header-connection.is-connected .status-dot,
+body[data-environment="dashboard"] .connection-card.is-connected .status-dot {
+    background:var(--color-status-connected);
+    box-shadow:0 0 12px var(--color-status-connected-glow);
+}
+
+/* Keep axis glyphs consistent in size and accent, without stretching individual images. */
+.main-content .axis-image { width:29px; height:29px; transform:none; }
+.main-content .axis-pitch,
+.main-content .axis-yaw { transform:none; }
+.main-content .axis-icon { color:#66D2D7; }
+
+/* Restrained smoked-glass controls and a clear focused input state. */
+.main-content .pid-glass-panel .tabs { border-color:rgba(215,228,244,.19); }
+.main-content .pid-glass-panel .tab { color:rgba(222,232,245,.78); }
+.main-content .pid-glass-panel .tab:hover { color:#fff; background:rgba(222,239,250,.10); }
+.main-content .pid-glass-panel .tab,
+.main-content .pid-glass-panel .tab.active { border-radius:var(--radius-md) var(--radius-md) 0 0; }
+.main-content .pid-glass-panel .tab.active {
+    position:relative;
+    overflow:hidden;
+    color:#23364A;
+    background:linear-gradient(180deg,rgba(240,247,252,.98),rgba(215,230,242,.94));
+    border-color:rgba(255,255,255,.76);
+    box-shadow:inset 0 1px 0 white,0 4px 14px rgba(7,18,31,.18);
+}
+.main-content .pid-glass-panel .tab.active::after {
+    content:"";
+    position:absolute;
+    top:-35%;
+    bottom:-35%;
+    left:-55%;
+    width:34%;
+    transform:skewX(-22deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.82),rgba(114,207,222,.35),transparent);
+    filter:blur(1px);
+    animation:pid-tab-sweep .7s cubic-bezier(.2,.7,.25,1) both;
+    pointer-events:none;
+}
+.main-content .pid-panel.is-entering .pid-card {
+    animation-duration:.48s;
+    animation-timing-function:cubic-bezier(.2,.75,.25,1);
+    animation-fill-mode:both;
+}
+.main-content .pid-panel.is-entering[data-motion-direction="from-right"] .pid-card { animation-name:pid-panel-arrive-right; }
+.main-content .pid-panel.is-entering[data-motion-direction="from-left"] .pid-card { animation-name:pid-panel-arrive-left; }
+.main-content .pid-panel.is-entering .pid-card:nth-child(1) { animation-delay:.02s; }
+.main-content .pid-panel.is-entering .pid-card:nth-child(2) { animation-delay:.09s; }
+.main-content .pid-panel.is-entering .pid-card:nth-child(3) { animation-delay:.16s; }
+@keyframes pid-tab-sweep { 0% { left:-55%; opacity:0; } 18% { opacity:1; } 100% { left:130%; opacity:0; } }
+@keyframes pid-panel-arrive-right { from { transform:translate(16px,7px) scale(.99); } to { transform:translate(0,0) scale(1); } }
+@keyframes pid-panel-arrive-left { from { transform:translate(-16px,7px) scale(.99); } to { transform:translate(0,0) scale(1); } }
+.main-content .pid-field { color:#81D6DC; }
+.main-content .pid-field > span { -webkit-text-stroke:.3px var(--color-gain-label-outline); text-shadow:0 1px 2px rgba(8,13,22,.55); }
+.main-content .pid-field input {
+    background:var(--color-gain-input);
+    border-color:var(--color-gain-input-border);
+    box-shadow:inset 0 1px 4px rgba(31,48,70,.10),0 1px 0 rgba(255,255,255,.72);
+    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.main-content .pid-field input:focus {
+    outline:none;
+    background:#F3F7FA;
+    border-color:#74CBD5;
+    box-shadow:0 0 0 3px rgba(101,202,214,.22),inset 0 1px 3px rgba(31,48,70,.08);
+}
+.main-content .pid-glass-panel .axis-link-control {
+    background:var(--color-link-control);
+    border-color:rgba(220,234,249,.34);
+    color:var(--color-link-text);
+    box-shadow:inset 0 1px 0 white,0 5px 14px rgba(5,13,25,.16);
+}
+.main-content .axis-link-copy strong { color:var(--color-link-text); }
+.main-content .axis-link-copy small { color:var(--color-link-caption); }
+
+/* The fixed action rail belongs to the light workspace; the save action is the accent. */
+.main-content .page-footer {
+    background:linear-gradient(110deg,var(--color-top-bar-start),var(--color-action-bar));
+    border-top-color:var(--color-action-bar-border);
+    box-shadow:0 -9px 28px var(--color-action-bar-shadow),inset 0 1px 0 rgba(255,255,255,.13);
+}
+.main-content .button-secondary {
+    color:#E7EFF8;
+    background:rgba(235,244,253,.12);
+    border-color:rgba(225,237,250,.40);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 5px 15px rgba(9,17,29,.14);
+}
+.main-content .button-secondary:hover { background:rgba(235,244,253,.22); }
+.main-content .button-primary {
+    color:#F7FCFF;
+    background:linear-gradient(115deg,#238DA4,#347E9E 58%,#536FA9);
+    border-color:rgba(255,255,255,.76);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.40),0 6px 17px rgba(50,91,124,.22);
+}
+.main-content .button-primary:hover { box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 9px 22px rgba(50,91,124,.28); }
+
+@media (prefers-reduced-motion:reduce) {
+    body[data-environment="dashboard"] .workspace-card { transition:none; }
+    body[data-environment="dashboard"] .workspace-card,
+    body[data-environment="dashboard"] .workspace-card.active,
+    body[data-environment="dashboard"] .workspace-card:not(.active):hover,
+    body[data-environment="dashboard"] .workspace-card.active:hover { transform:none; }
+    .main-content .pid-field input { transition:none; }
+    .main-content .pid-glass-panel .tab.active::after { animation:none; }
+    .main-content .pid-panel.is-entering .pid-card { animation:none; }
+}

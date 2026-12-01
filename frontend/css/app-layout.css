@@ -1,0 +1,291 @@
+/* Основная структура */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ========================================
+   Sidebar
+   ======================================== */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px;
+
+    background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(231,237,249,.62));
+
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+
+    border-right: 1px solid var(--glass-border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    margin-bottom: 65px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 32px;
+    color: var(--accent-cyan);
+
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 13px;
+}
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.section-label {
+    padding-left: 12px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+
+    color: var(--text-secondary);
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 15px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nav-item:hover {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    color: white;
+    border-color: rgba(190, 185, 255, 0.45);
+    background: var(--accent-gradient);
+
+    border: 1px solid rgba(220, 220, 255, 0.65);
+
+    box-shadow:
+        0 0 20px rgba(130, 100, 255, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Подключение ESP32 */
+
+.connection-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+
+    background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(228,235,248,.58));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    border-color: var(--glass-border);
+    
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--accent-cyan);
+
+    box-shadow: 0 0 10px currentColor;
+}
+
+.connection-card .status-dot {
+    background: var(--color-status-disconnected);
+    box-shadow: 0 0 12px var(--color-status-disconnected-glow);
+}
+
+.connection-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.connection-status {
+    margin-top: 3px;
+
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   Main Content
+   ========================================
+*/
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 42px 45px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+}
+
+.page-title {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+    margin-top: 7px;
+
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.mode-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 16px;
+
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+
+    font-size: 12px;
+}
+
+/* ========================================
+   Tabs
+   ========================================
+*/
+
+.tabs {
+    display: flex;
+    gap: 8px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.tab {
+    min-width: 125px;
+
+    padding: 12px 25px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+
+    color: var(--text-secondary);
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.tab:hover {
+    color: var(--text-primary);
+    background: var(--glass-bg);
+}
+
+.tab.active {
+    color: #fff;
+
+    background: var(--accent-gradient);
+
+    border: 1px solid rgba(220, 220, 255, 0.65);
+
+    box-shadow:
+        0 0 18px rgba(130, 100, 255, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* ========================================
+   PID Cards
+   ======================================== */
+
+.pid-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pid-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.hidden {
+    display: none;
+}
+

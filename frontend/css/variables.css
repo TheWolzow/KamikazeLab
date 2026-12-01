@@ -1,0 +1,204 @@
+:root {
+    /* ОСНОВНАЯ ПАЛИТРА */
+    --color-page-background: #EDF2F8; /* Базовый цвет фона окна. */
+    --color-page-background-soft: #F4F5FA; /* Самый светлый цвет градиента фона. */
+    --color-page-background-blue: #E5EFF8; /* Голубой участок градиента фона. */
+    --color-page-background-end: #EEF4F8; /* Цвет фона в конце диагонального градиента. */
+    --color-text-primary: #20243A; /* Основной тёмный цвет текста. */
+    --color-text-secondary: #59617A; /* Вторичный цвет подписей и пояснений. */
+    --color-accent-purple: #7650C8; /* Фиолетовый акцент общих элементов. */
+    --color-accent-blue: #426BCC; /* Синий акцент общих элементов. */
+    --color-accent-cyan: #087F9B; /* Бирюзовый акцент общих элементов. */
+    --color-white: #FFFFFF; /* Чистый белый для бликов и рамок. */
+
+    /* СВЕЧЕНИЯ И ДЕКОР ФОНА */
+    --color-glow-purple: rgba(157, 145, 211, .20); /* Фиолетовое свечение фона. */
+    --color-glow-cyan: rgba(89, 180, 203, .20); /* Бирюзовое свечение фона. */
+    --color-glow-blue: rgba(112, 142, 194, .16); /* Синее свечение фона. */
+    --color-glow-pink: rgba(200, 156, 190, .11); /* Розово-лиловое свечение фона. */
+    --color-bottom-shade: rgba(43, 53, 70, .18); /* Затемнение фона у нижнего края окна. */
+
+    /* ОБЩИЕ СТЕКЛЯННЫЕ ПОВЕРХНОСТИ */
+    --color-glass-surface: rgba(255, 255, 255, .48); /* Заливка обычной стеклянной поверхности. */
+    --color-glass-surface-hover: rgba(255, 255, 255, .72); /* Заливка стеклянной поверхности при наведении. */
+    --color-glass-border: rgba(255, 255, 255, .72); /* Обычная светлая рамка стеклянных элементов. */
+    --color-glass-highlight: rgba(255, 255, 255, .94); /* Внутренний белый блик стекла. */
+
+    /* ТЁМНАЯ PID-ПАНЕЛЬ */
+    --color-pid-frame-start: rgba(43, 53, 70, .93); /* Верхний левый цвет графитовой PID-панели. */
+    --color-pid-frame-end: rgba(55, 68, 89, .91); /* Нижний правый цвет графитовой PID-панели. */
+    --color-pid-frame-border: rgba(221, 234, 249, .52); /* Рамка PID-панели. */
+    --color-pid-frame-gloss: rgba(255, 255, 255, .32); /* Верхний внутренний блик PID-панели. */
+    --color-pid-frame-shadow: rgba(18, 20, 31, .27); /* Внешняя тень PID-панели. */
+    --color-pid-frame-glow-cyan: rgba(74, 174, 193, .18); /* Бирюзовый градиентный блик внутри PID-панели. */
+    --color-pid-frame-glow-lavender: rgba(137, 125, 190, .18); /* Лавандовый градиентный блик внутри PID-панели. */
+    --color-pid-frame-ambient-shadow: rgba(93, 127, 178, .14); /* Цветной ореол вокруг PID-панели. */
+    --color-pid-image-shade-top: rgba(22, 27, 38, .62); /* Затемнение фоновой картинки сверху PID-панели. */
+    --color-pid-image-shade-bottom: rgba(22, 27, 38, .76); /* Затемнение фоновой картинки снизу PID-панели. */
+    --color-pid-frame-star-glint: rgba(194, 174, 255, .78); /* Цвет лиловой звёздочки-декора внутри PID-панели. */
+
+    /* КАРТОЧКИ ОСЕЙ PID */
+    --color-axis-card-left: rgba(73, 84, 104, .82); /* Цвет левого края карточки оси. */
+    --color-axis-card-middle: rgba(91, 107, 131, .70); /* Цвет середины карточки оси. */
+    --color-axis-card-right: rgba(109, 128, 154, .60); /* Цвет правого края карточки оси. */
+    --color-axis-card-left-gloss: rgba(4, 5, 9, .08); /* Затемняющий блик у левого края карточки оси. */
+    --color-axis-card-right-gloss: rgba(233, 243, 255, .12); /* Светлый блик у правого края карточки оси. */
+    --color-axis-card-border: rgba(221, 234, 249, .74); /* Рамка карточки оси. */
+    --color-axis-card-hover-border: rgba(120, 209, 224, .86); /* Рамка карточки оси при наведении. */
+    --color-axis-card-glint: rgba(115, 201, 218, .09); /* Бирюзовый блик карточки оси. */
+    --shadow-axis-card: 0 16px 34px rgba(29, 42, 64, .22); /* Тень карточки оси. */
+    --shadow-axis-card-hover: 0 19px 38px rgba(34, 57, 84, .28); /* Тень карточки оси при наведении. */
+    --color-axis-title: #FFFFFF; /* Цвет названия оси. */
+    --color-axis-caption: #DCE8F5; /* Цвет подписи Roll, Pitch или Yaw. */
+    --color-axis-icon-filter: brightness(0) saturate(100%) invert(75%) sepia(25%) saturate(678%) hue-rotate(142deg) brightness(99%) contrast(93%); /* Цветовой фильтр PNG-иконок осей. */
+
+    /* ПОЛЯ КОЭФФИЦИЕНТОВ PID */
+    --color-gain-label: #FFFFFF; /* Цвет меток P, I, D и лимита. */
+    --color-gain-label-outline: rgba(13, 20, 31, .62); /* Обводка меток над полями коэффициентов. */
+    --color-gain-value: #202B40; /* Цвет чисел в полях коэффициентов. */
+    --color-gain-input: rgba(229, 235, 243, .94); /* Фон поля коэффициента. */
+    --color-gain-input-border: rgba(242, 247, 252, .88); /* Рамка поля коэффициента. */
+    --color-gain-input-shadow: rgba(62, 78, 123, .08); /* Внутренняя тень поля коэффициента. */
+
+    /* КОНТРОЛ «СВЯЗАТЬ ОСИ» */
+    --color-link-control: rgba(78, 93, 116, .88); /* Фон переключателя связи осей в PID-панели. */
+    --color-link-text: #F4F8FD; /* Цвет заголовка переключателя связи осей. */
+    --color-link-caption: #D5E2F0; /* Цвет пояснения переключателя связи осей. */
+
+    /* АКЦЕНТЫ РАЗДЕЛОВ */
+    --color-workspace-controller: #168AA7; /* Акцент карточки «Тюнинг PID». */
+    --color-workspace-telemetry: #398EA4; /* Акцент карточки «Телеметрия». */
+    --color-workspace-simulator: #687DB5; /* Акцент карточки «Симулятор». */
+    --color-workspace-blackbox: #687F9B; /* Акцент карточки «Чёрный ящик». */
+
+    /* КАРТОЧКИ ВКЛАДОК В СТАНДАРТНОЙ СРЕДЕ */
+    --workspace-card-tint-controller: rgba(141, 55, 181, 0.14); /* Цветной отблеск фона карточки «Тюнинг PID». */
+    --workspace-card-tint-telemetry: rgba(117, 68, 174, 0.12); /* Цветной отблеск фона карточки «Телеметрия». */
+    --workspace-card-tint-simulator: rgba(117, 112, 190, 0.13); /* Цветной отблеск фона карточки «Симулятор». */
+    --workspace-card-tint-blackbox: rgba(50, 89, 116, 0.12); /* Цветной отблеск фона карточки «Чёрный ящик». */
+    --workspace-card-bg-start: rgba(255, 255, 255, .82); /* Начальный цвет стеклянного фона карточки вкладки. */
+    --workspace-card-bg-end-mix: 10%; /* Доля цвета акцента в конце фона карточки вкладки. */
+    --workspace-card-border-color: rgba(215, 232, 247, .88); /* Цвет внешней рамки карточки вкладки. */
+    --workspace-card-border-width: 2px; /* Толщина внешней рамки карточки вкладки. */
+    --workspace-card-radius: 27px; /* Скругление углов карточки вкладки. */
+    --workspace-card-inner-inset: 3px; /* Отступ внутренней декоративной рамки от края карточки. */
+    --workspace-card-inner-border-width: 1px; /* Толщина внутренней декоративной рамки карточки. */
+    --workspace-card-padding: 11px 14px 12px; /* Внутренние отступы карточки вкладки. */
+    --workspace-card-gap: 7px; /* Расстояние между содержимым карточки вкладки. */
+    --workspace-card-min-height: 146px; /* Минимальная высота карточки вкладки. */
+    --workspace-card-shadow: inset 0 2px 0 rgba(255,255,255,.92), inset 0 -3px 0 rgba(64,101,137,.12), 0 12px 26px rgba(47,72,102,.12); /* Тень обычной карточки вкладки. */
+    --workspace-card-hover-border: rgba(187, 92, 171, 0.72); /* Цвет рамки карточки вкладки при наведении. */
+    --workspace-card-hover-shadow: inset 0 2px 0 rgba(255,255,255,.96), 0 16px 30px rgba(48,89,119,.20); /* Тень карточки вкладки при наведении. */
+    --workspace-card-inactive-brightness: .92; /* Яркость невыбранной карточки: 1 — без затемнения, ниже — темнее. */
+    --workspace-card-inactive-saturation: .82; /* Насыщенность невыбранной карточки: 1 — исходная. */
+    --workspace-card-rest-y: 3px; /* Смещение обычной карточки вниз. */
+    --workspace-card-selected-y: -5px; /* Смещение выбранной карточки вверх. */
+    --workspace-card-selected-scale: 1.015; /* Масштаб выбранной карточки. */
+    --workspace-card-hover-y: -1px; /* Смещение невыбранной карточки вверх при наведении. */
+    --workspace-card-hover-scale: 1.005; /* Масштаб невыбранной карточки при наведении. */
+    --workspace-card-hover-brightness: 1; /* Яркость невыбранной карточки при наведении. */
+    --workspace-card-hover-saturation: .98; /* Насыщенность невыбранной карточки при наведении. */
+    --workspace-card-rest-scale: .99; /* Масштаб невыбранной карточки в обычном состоянии. */
+    --workspace-card-selected-hover-y: -6px; /* Смещение выбранной карточки вверх при наведении. */
+    --workspace-card-selected-hover-scale: 1.018; /* Масштаб выбранной карточки при наведении. */
+    --workspace-card-selected-border: rgba(172, 83, 194, 0.7); /* Цвет рамки выбранной карточки. */
+    --workspace-card-selected-shadow: inset 0 2px 0 rgba(255,255,255,.98), inset 0 -3px 0 rgba(44,131,157,.26), 0 12px 22px rgba(49,92,122,.16), 0 20px 30px -15px rgba(112,74,191,.58), 0 27px 36px -22px rgba(208,93,207,.56); /* Тень и фиолетовое свечение снизу выбранной карточки. */
+    --workspace-card-selected-brightness: 1.02; /* Яркость выбранной карточки. */
+    --workspace-card-selected-saturation: 1.04; /* Насыщенность выбранной карточки. */
+    --workspace-card-transition: .24s; /* Длительность перехода состояний карточки вкладки. */
+    --workspace-card-sheen: linear-gradient(132deg,rgba(255,255,255,.76),transparent 40%,color-mix(in srgb,var(--card-accent) 8%,transparent) 100%), linear-gradient(147deg,transparent 0 43%,rgba(255,255,255,.30) 43.2%,transparent 43.7%), linear-gradient(28deg,transparent 0 72%,rgba(255,255,255,.26) 72.2%,transparent 72.7%); /* Блик и тонкие диагонали на стекле карточки вкладки. */
+    --workspace-card-inner-border: rgba(255, 255, 255, .64); /* Тонкая внутренняя рамка карточки вкладки. */
+    --workspace-card-title-bg: linear-gradient(112deg,#8c31a8 0%,#3f349e 60%,#586FAD 100%); /* Градиент плашки с названием раздела. */
+    --workspace-card-title-color: #FFFFFF; /* Цвет названия раздела и его SVG-иконки. */
+    --workspace-card-title-border: rgba(242, 250, 255, .66); /* Рамка плашки с названием раздела. */
+    --workspace-card-title-border-width: 1px; /* Толщина рамки плашки заголовка. */
+    --workspace-card-title-radius: 999px; /* Скругление плашки заголовка; большое значение делает её капсулой. */
+    --workspace-card-title-shadow: inset 0 1px 1px rgba(255,255,255,.48), inset 0 -2px 5px rgba(30,55,87,.16), 0 5px 15px rgba(54,91,124,.20); /* Тень плашки заголовка. */
+    --workspace-card-title-selected-shadow: inset 0 1px 1px rgba(255,255,255,.52), inset 0 -2px 5px rgba(30,55,87,.16), 0 5px 16px rgba(54,91,124,.24), 0 0 16px rgba(88,199,215,.22); /* Тень заголовка выбранной карточки. */
+    --workspace-card-title-font-size: clamp(15px, 1.3vw, 19px); /* Размер текста в заголовке карточки. */
+    --workspace-card-title-gap: 8px; /* Расстояние между иконкой, звёздочкой и названием. */
+    --workspace-card-title-icon-size: 23px; /* Размер SVG-иконки в заголовке карточки. */
+    --workspace-card-title-height: 53px; /* Минимальная высота плашки заголовка. */
+    --workspace-card-title-width: 88%; /* Ширина плашки заголовка относительно карточки. */
+    --workspace-card-title-padding: 7px 10px; /* Внутренние отступы плашки заголовка. */
+    --workspace-card-sparkle-color: rgba(255, 255, 255, .90); /* Цвет декоративной звёздочки в плашке заголовка. */
+    --workspace-card-sparkle-glow: rgba(255, 255, 255, .90); /* Свечение декоративной звёздочки. */
+    --workspace-card-description-color: #43536D; /* Цвет поясняющего текста под заголовком. */
+    --workspace-card-description-size: 11px; /* Размер поясняющего текста под заголовком. */
+    --workspace-card-divider-color: rgba(92, 144, 174, .78); /* Цвет линий и символа-разделителя карточки. */
+    --workspace-card-divider-glow: rgba(92, 144, 174, .24); /* Свечение линий и символа-разделителя. */
+    --workspace-card-divider-height: 1px; /* Толщина линий-разделителей. */
+    --workspace-card-divider-width: 82%; /* Общая ширина разделителя под заголовком. */
+    --workspace-card-divider-symbol-size: 16px; /* Размер центрального символа разделителя. */
+    --workspace-card-lock-color: #5F7894; /* Цвет иконки замка. */
+    --workspace-card-lock-bg: rgba(246, 250, 255, .92); /* Фон круглой плашки замка. */
+    --workspace-card-lock-border: rgba(255, 255, 255, .92); /* Рамка круглой плашки замка. */
+    --workspace-card-lock-size: 22px; /* Диаметр круглой плашки замка. */
+    --workspace-card-lock-inset-top: 9px; /* Отступ замка от верхнего края карточки. */
+    --workspace-card-lock-inset-right: 10px; /* Отступ замка от правого края карточки. */
+
+    /* СТАТУС ПОДКЛЮЧЕНИЯ ESP32 */
+    --color-status-connected: #128765; /* Цвет индикатора подключённого ESP32. */
+    --color-status-disconnected: #B87932; /* Цвет индикатора отключённого ESP32. */
+    --color-status-connected-glow: rgba(18, 135, 101, .55); /* Свечение подключённого индикатора. */
+    --color-status-disconnected-glow: rgba(184, 121, 50, .55); /* Свечение отключённого индикатора. */
+
+    /* ПЕРЕКЛЮЧАТЕЛЬ СРЕДЫ И НИЖНЯЯ ПОЛОСА */
+    --color-environment-switch: rgba(255, 255, 255, .55); /* Фон переключателя стандартной и панельной среды. */
+    --color-environment-switch-active: rgba(255, 255, 255, .96); /* Фон выбранной среды. */
+    --color-workspace-card-start: rgba(255, 255, 255, .78); /* Начальный цвет базового фона карточки раздела. */
+    --color-workspace-card-end: rgba(240, 246, 255, .54); /* Конечный цвет базового фона карточки раздела. */
+    --color-workspace-card-border: rgba(255, 255, 255, .88); /* Базовый цвет рамки карточки раздела. */
+    --color-workspace-card-shadow: rgba(62, 78, 123, .10); /* Базовый цвет тени карточки раздела. */
+    --color-action-bar: rgba(35, 46, 63, .90); /* Фон закреплённой нижней полосы кнопок. */
+    --color-action-bar-border: rgba(215, 231, 248, .30); /* Верхняя рамка нижней полосы кнопок. */
+    --color-action-bar-shadow: rgba(19, 30, 47, .28); /* Тень нижней полосы кнопок. */
+    --size-action-bar-height: 82px; /* Минимальная высота нижней полосы кнопок. */
+    --blur-action-bar: 24px; /* Размытие фона за нижней полосой кнопок. */
+    --color-top-bar-start: rgba(35, 46, 63, .90); /* Начальный цвет тёмной стеклянной шапки. */
+    --color-top-bar-end: rgba(49, 63, 84, .88); /* Конечный цвет тёмной стеклянной шапки. */
+    --color-top-bar-border: rgba(215, 231, 248, .30); /* Рамка шапки с логотипом и статусом ESP32. */
+    --color-top-bar-shadow: rgba(25, 39, 59, .20); /* Тень тёмной стеклянной шапки. */
+    --color-top-bar-text: #F0F5FB; /* Цвет логотипа и названия в тёмной шапке. */
+    --color-top-bar-secondary-text: #D0DDED; /* Цвет статуса подключения в тёмной шапке. */
+    --color-top-bar-star-glow: rgba(192, 220, 255, .30); /* Подсветка декоративных звёзд в шапке. */
+    --top-bar-padding: 12px 16px; /* Внутренние отступы верхней панели. */
+    --top-bar-radius: 18px; /* Скругление углов верхней панели. */
+    --top-bar-blur: 24px; /* Размытие фона за верхней панелью. */
+    --top-bar-stars-right: 30%; /* Отступ звёздной картинки от правого края; увеличить — сдвинуть картинку левее. */
+    --top-bar-stars-top: 10px; /* Отступ звёздной картинки от верхнего края панели. */
+    --top-bar-stars-size: min(48vw, 560px); /* Ширина звёздной картинки в верхней панели. */
+    --top-bar-stars-opacity: .32; /* Прозрачность звёздной картинки в верхней панели. */
+    --color-environment-switch-track: rgba(10, 21, 35, .38); /* Затемнённая дорожка переключателя среды. */
+    --color-environment-switch-border: rgba(222, 235, 250, .24); /* Рамка дорожки переключателя среды. */
+    --color-environment-switch-selected-start: rgba(105, 204, 218, .96); /* Начало градиента выбранной среды. */
+    --color-environment-switch-selected-end: rgba(124, 145, 203, .96); /* Конец градиента выбранной среды. */
+    --color-connection-chip: rgba(236, 243, 250, .92); /* Светлая подложка для чёрной иконки ESP32. */
+    --color-connection-status-surface: rgba(14, 25, 40, .32); /* Фон плашки статуса подключения в шапке. */
+    --color-connection-status-border: rgba(222, 235, 250, .22); /* Рамка плашки статуса подключения. */
+    --color-connection-disconnected-ring: rgba(237, 177, 99, .20); /* Мягкое кольцо вокруг индикатора отключения. */
+
+    /* РАЗМЕРЫ, СКРУГЛЕНИЯ И РАЗМЫТИЕ ОБЩИХ КОМПОНЕНТОВ */
+    --radius-sm: 9px; /* Малое скругление общих элементов. */
+    --radius-md: 15px; /* Среднее скругление общих элементов. */
+    --radius-lg: 21px; /* Большое скругление общих элементов. */
+    --radius-pid-frame: 23px; /* Скругление графитовой PID-панели. */
+    --size-field-label: 15px; /* Размер названий полей PID. */
+    --size-field-value: 16px; /* Размер чисел в полях PID. */
+    --space-pid-frame: 18px; /* Внутренний отступ PID-панели. */
+    --blur-glass: 28px; /* Размытие за крупными стеклянными панелями. */
+    --blur-card: 20px; /* Размытие за базовыми карточками. */
+
+    /* ГРАДИЕНТЫ И ТЕНИ ОБЩИХ КНОПОК */
+    --accent-gradient: linear-gradient(115deg,#258CA2 0%,#387F9F 55%,#5E72A8 100%); /* Градиент акцентных кнопок и выбранных пунктов меню. */
+
+    /* Совместимость с компонентами, использующими прежние короткие имена. */
+    --bg-primary: var(--color-page-background); /* Псевдоним основного фона для старых правил. */
+    --accent-purple: var(--color-accent-purple); /* Псевдоним фиолетового акцента для старых правил. */
+    --accent-blue: var(--color-accent-blue); /* Псевдоним синего акцента для старых правил. */
+    --accent-cyan: var(--color-accent-cyan); /* Псевдоним бирюзового акцента для старых правил. */
+    --text-primary: var(--color-text-primary); /* Псевдоним основного текста для старых правил. */
+    --text-secondary: var(--color-text-secondary); /* Псевдоним вторичного текста для старых правил. */
+    --glass-bg: var(--color-glass-surface); /* Псевдоним фона стекла для старых правил. */
+    --glass-border: var(--color-glass-border); /* Псевдоним рамки стекла для старых правил. */
+}
