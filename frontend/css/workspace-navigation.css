@@ -64,18 +64,18 @@ body[data-environment="dashboard"] .workspace-card::after { inset:3px; border-ra
 /* Environment selector: anchored beneath the logo with clear pressed feedback. */
 body[data-environment="dashboard"] .workspace-header {
     display:grid;
-    grid-template-columns:1fr auto;
-    grid-template-rows:auto auto;
-    column-gap:24px;
-    row-gap:5px;
+    grid-template-columns:auto auto 1fr auto;
+    grid-template-rows:auto;
+    column-gap:18px;
+    row-gap:0;
     position:relative;
-    padding-bottom:12px;
+    padding-bottom:0;
     border-bottom:1px solid rgba(255,255,255,.82);
     box-shadow:0 1px 0 rgba(112,139,204,.12);
 }
 body[data-environment="dashboard"] .workspace-brand { grid-column:1; grid-row:1; }
-body[data-environment="dashboard"] .header-connection { grid-column:2; grid-row:1 / span 2; }
-body[data-environment="dashboard"] .environment-switch { grid-column:1; grid-row:2; justify-self:start; margin:8px 0 0; }
+body[data-environment="dashboard"] .header-connection { grid-column:4; grid-row:1; }
+body[data-environment="dashboard"] .environment-switch { grid-column:2; grid-row:1; justify-self:start; margin:0; }
 .environment-switch {
     padding:4px;
     border-radius:14px;

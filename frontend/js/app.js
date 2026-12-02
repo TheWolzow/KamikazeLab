@@ -2,6 +2,33 @@
 const ratePanel = document.getElementById("rate-panel");
 const anglePanel = document.getElementById("angle-panel");
 
+// Decorative starfields use fresh random positions and timing each time the app opens.
+function addAmbientStarfield(container, count, brightChance) {
+    if (!container || container.querySelector(":scope > .ambient-starfield")) return;
+
+    const starfield = document.createElement("div");
+    starfield.className = "ambient-starfield";
+    starfield.setAttribute("aria-hidden", "true");
+
+    for (let index = 0; index < count; index += 1) {
+        const star = document.createElement("i");
+        const bright = Math.random() < brightChance;
+        star.className = bright ? "ambient-star is-bright" : "ambient-star";
+        star.style.setProperty("--star-x", `${4 + Math.random() * 92}%`);
+        star.style.setProperty("--star-y", `${8 + Math.random() * 84}%`);
+        star.style.setProperty("--star-size", `${bright ? 2.4 + Math.random() * 2 : 1 + Math.random() * 1.4}px`);
+        star.style.setProperty("--star-delay", `${-Math.random() * 7}s`);
+        star.style.setProperty("--star-duration", `${bright ? 2.2 + Math.random() * 2.6 : 3.5 + Math.random() * 4}s`);
+        star.style.setProperty("--star-peak", `${bright ? .72 + Math.random() * .28 : .34 + Math.random() * .4}`);
+        starfield.appendChild(star);
+    }
+
+    container.appendChild(starfield);
+}
+
+addAmbientStarfield(document.querySelector(".workspace-header"), 28, .42);
+addAmbientStarfield(document.querySelector(".main-content .pid-glass-panel"), 20, .14);
+
 // F11 переключает полноэкранный режим, Escape возвращает обычное окно.
 document.addEventListener("keydown", (event) => {
     if (event.key === "F11") {
